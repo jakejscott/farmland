@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Raylib-cs" Version="8.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="assets/fonts/PixelOperator8.ttf" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/music/time_for_adventure.mp3" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Character/NPC'S/Farmer/Premade/Rosie/Idle.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Character/NPC'S/Farmer/Premade/Rosie/Walk.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Crops/Fall/Corn.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Crops/Summer/Tomato.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Crops/Summer/Sunflower.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Crops/Fruits Tree/Summer/Peach Tree.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Crops/Fruits Tree/Summer/Orange Tree.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Objects/Tree/Common/No Shadow/Maple Tree.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Objects/Exterior/Houses/NPCS houses/Base houses.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Objects/Exterior/Houses/Upgrade House.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Objects/Exterior/Houses/NPCS houses/Blacksmith/Blacksmith house.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Objects/Exterior/Houses/Farm Buildings/Stable/Stable.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Objects/Exterior/Houses/Farm Buildings/Barn/Barn.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Objects/Exterior/Houses/Farm Buildings/Chicken Coop/Chicken Coop.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Objects/Exterior/Street Lamp.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Objects/Exterior/Scarescrow.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Animals/Farm/Horse/1/idle.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Animals/Farm/Horse/1/Run.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Animals/Farm/Chicken/Chicken White.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Animals/Farm/Cow/Common Cow/Female Cow Black.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Animals/Farm/Pig/Pig Pink.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Animals/Farm/Ducks/Duck Mallad.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Animals/Pets/Cats/1/Ginger.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Animals/Pets/Cats/1/Black.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/audio/interface/click_001.ogg" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/audio/rpg/footstep02.ogg" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/audio/interface/drop_002.ogg" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/audio/interface/glass_003.ogg" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/audio/interface/pluck_001.ogg" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/audio/rpg/doorOpen_1.ogg" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/audio/rpg/handleCoins.ogg" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/audio/interface/drop_004.ogg" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/audio/interface/tick_004.ogg" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/audio/interface/confirmation_002.ogg" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/audio/interface/select_005.ogg" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
