@@ -11,8 +11,7 @@
   <ItemGroup>
     <None Update="assets/fonts/PixelOperator8.ttf" CopyToOutputDirectory="PreserveNewest" />
     <None Update="assets/music/time_for_adventure.mp3" CopyToOutputDirectory="PreserveNewest" />
-    <None Update="assets/sprites/farmassetpack/Character/NPC'S/Farmer/Premade/Rosie/Idle.png" CopyToOutputDirectory="PreserveNewest" />
-    <None Update="assets/sprites/farmassetpack/Character/NPC'S/Farmer/Premade/Rosie/Walk.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/sprites/farmassetpack/Character/NPC'S/Farmer/Character - Spritesheet and Aseprite/**/*.png" CopyToOutputDirectory="PreserveNewest" />
     <None Update="assets/sprites/farmassetpack/Crops/Fall/Corn.png" CopyToOutputDirectory="PreserveNewest" />
     <None Update="assets/sprites/farmassetpack/Crops/Summer/Tomato.png" CopyToOutputDirectory="PreserveNewest" />
     <None Update="assets/sprites/farmassetpack/Crops/Summer/Sunflower.png" CopyToOutputDirectory="PreserveNewest" />
@@ -41,6 +40,7 @@
     <None Update="assets/audio/interface/glass_003.ogg" CopyToOutputDirectory="PreserveNewest" />
     <None Update="assets/audio/interface/pluck_001.ogg" CopyToOutputDirectory="PreserveNewest" />
     <None Update="assets/audio/rpg/doorOpen_1.ogg" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/audio/rpg/creak2.ogg" CopyToOutputDirectory="PreserveNewest" />
     <None Update="assets/audio/rpg/handleCoins.ogg" CopyToOutputDirectory="PreserveNewest" />
     <None Update="assets/audio/interface/drop_004.ogg" CopyToOutputDirectory="PreserveNewest" />
     <None Update="assets/audio/interface/tick_004.ogg" CopyToOutputDirectory="PreserveNewest" />

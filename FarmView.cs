@@ -45,20 +45,25 @@ internal sealed partial class Farm
         Vector2 topLeft = new(
             MathF.Round(Math.Clamp(player.X - Program.Width / 2f, 0, MapWidth - Program.Width)),
             MathF.Round(Math.Clamp(player.Y - Program.Height * 0.62f, 0, MapHeight - Program.Height)));
-        var camera = new Camera2D { Target = topLeft, Zoom = 1 };
         var target = FindTarget();
 
-        BeginMode2D(camera);
-        DrawGround();
-        DrawLake();
-        DrawPlots(target);
-        DrawScenery();
-        EndMode2D();
+        if (swimDepth == SwimDepth.Underwater)
+            DrawUnderwater();
+        else
+        {
+            BeginMode2D(new Camera2D { Target = topLeft, Zoom = 1 });
+            DrawGround();
+            DrawLake();
+            DrawPlots(target);
+            DrawScenery();
+            EndMode2D();
+        }
 
         if (Night)
         {
             DrawRectangle(0, 0, Program.Width, Program.Height, new Color(16, 30, 71, 133));
-            DrawNightLights(topLeft);
+            if (swimDepth != SwimDepth.Underwater)
+                DrawNightLights(topLeft);
         }
 
         if (fishing != Fishing.None)
@@ -315,12 +320,43 @@ internal sealed partial class Farm
 
     private void DrawAnimal(Animal animal, Vector2 p)
     {
+        if (animal.Sprite == Art.Shadow)
+        {
+            DrawShadow(p);
+            return;
+        }
         int size = animal.Sprite == Art.Chicken ? 16 : 32;
         int frame = animal.Sprite == Art.Horse
             ? 4 + (int)(worldTime * 2 + animal.Phase) % 2
             : (int)(worldTime * 4 + animal.Phase) % 4;
         DrawEllipse((int)p.X, (int)p.Y, size * 0.26f, 3, new Color(62, 91, 55, 125));
         art.Draw(animal.Sprite, new Rectangle(frame * size, 0, size, size), p.X, p.Y, 1.1f, animal.FacesLeft(worldTime));
+    }
+
+    private void DrawShadow(Vector2 p)
+    {
+        var towardPlayer = player - p;
+        float distance = towardPlayer.Length();
+        var reach = towardPlayer / Math.Max(distance, 1) * Math.Min(distance, 28);
+        for (int i = 5; i >= 0; i--)
+        {
+            var wisp = p + reach * (i / 5f);
+            DrawEllipse((int)wisp.X, (int)wisp.Y - 2, 9 - i, 4 - i * 0.45f, new Color(37, 17, 53, 105));
+        }
+
+        const float scale = 1.5f;
+        int frame = (int)(worldTime * 2) % 4;
+        bool faceRight = player.X > p.X;
+        art.Draw(Art.Shadow, new Rectangle(frame * 32, 0, 32, 32), p.X, p.Y, scale, faceRight, new Color(170, 144, 194));
+        if (worldTime % 4.8f < 0.15f)
+            return;
+        int eyeY = (int)MathF.Round(p.Y - (10 - frame % 2) * scale);
+        foreach (int offset in new[] { 4, 10 })
+        {
+            int eyeX = (int)MathF.Round(p.X) + (faceRight ? offset : -offset);
+            DrawCircleGradient(new Vector2(eyeX, eyeY), 4, new Color(250, 70, 46, 154), new Color(236, 62, 49, 0));
+            DrawRectangle(eyeX, eyeY, 1, 2, new Color(255, 206, 104));
+        }
     }
 
     private void DrawHorse(Vector2 p, bool ridden)
@@ -336,14 +372,39 @@ internal sealed partial class Farm
 
     private void DrawPlayer()
     {
+        if (Swimming)
+        {
+            int bob = (int)MathF.Round(MathF.Sin(worldTime * (moving ? 7 : 3)));
+            int swimFrame = direction * 4 + (int)(worldTime * 3) % 4;
+            var ripple = new Color(150, 204, 194);
+            DrawEllipseLines((int)player.X, (int)player.Y, (moving ? 12 : 9) + bob, 3, ripple);
+            DrawFarmer(false, new Rectangle(swimFrame * 32, 0, 32, 21), player.X, player.Y + bob, 1.2f, Wetness);
+            return;
+        }
         if (mounted)
             DrawHorse(player, true);
         else
             DrawEllipse((int)player.X, (int)player.Y, 7, 3, new Color(49, 71, 47, 126));
         int count = moving && !mounted ? 6 : 4;
         int frame = direction * count + (int)(worldTime * (moving ? 10 : 3)) % count;
-        art.Draw(count == 6 ? Art.Walk : Art.Idle, new Rectangle(frame * 32, 0, 32, 32),
-            player.X, player.Y + (mounted ? -8 : 7), 1.2f);
+        float feetY = player.Y + (mounted ? -15 : 0);
+        DrawFarmer(count == 6, new Rectangle(frame * 32, 0, 32, 32), player.X, feetY + 7, 1.2f, Wetness);
+        if (dryingTimeLeft > 0)
+            DrawWaterDrops(feetY);
+    }
+
+    private void DrawWaterDrops(float feetY)
+    {
+        float elapsed = DryingSeconds - dryingTimeLeft;
+        for (int i = 0; i < 4; i++)
+        {
+            float fall = (elapsed * 1.25f + i * 0.31f) % 1;
+            int x = (int)MathF.Round(player.X) + (i % 2 == 0 ? -1 : 1) * (i < 2 ? 5 : 3);
+            float startY = feetY - (i < 2 ? 16 : 7);
+            int y = (int)MathF.Round(startY + (feetY + 2 - startY) * fall * fall);
+            var drop = new Color((byte)173, (byte)230, (byte)252, (byte)(245 * Wetness * (1 - fall * 0.5f)));
+            DrawRectangle(x, y, 1, fall < 0.25f ? 1 : 2, drop);
+        }
     }
 
     private static void Fence(int left, int right, int y)

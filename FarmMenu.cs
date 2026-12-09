@@ -27,14 +27,22 @@ internal sealed partial class Farm
         Menu.Pause =>
         [
             new("Resume", () => OpenMenu(Menu.None)),
+            new("Customise farmer", () => OpenMenu(Menu.Wardrobe)),
             new("Controls", () => OpenMenu(Menu.Help)),
             new(IsWindowState(ConfigFlags.BorderlessWindowMode) ? "Windowed mode" : "Fullscreen", ToggleBorderlessWindowed),
             new(audio.Muted ? "Turn sound on" : "Turn sound off", audio.ToggleMute),
             new("Quit to desktop", () => Quit = true)
         ],
         Menu.Help => [new("Back", () => OpenMenu(Menu.Pause))],
+        Menu.Wardrobe => WardrobeChoices(),
         Menu.Satchel => [new("Close satchel", () => OpenMenu(Menu.None))],
         Menu.Counter => CounterChoices(),
+        Menu.Lake =>
+        [
+            new("Swim", Swim),
+            new("Go fishing", Cast),
+            new("Stay on the pier", () => OpenMenu(Menu.None))
+        ],
         _ => []
     };
 
@@ -85,7 +93,9 @@ internal sealed partial class Farm
         _ => 176
     };
 
-    private Rectangle ButtonAt(int i) => new(175, FirstButtonY + i * 25, 290, 20);
+    private Rectangle ButtonAt(int i) => menu == Menu.Wardrobe
+        ? new(291, 120 + i * 25, 203, 20)
+        : new(175, FirstButtonY + i * 25, 290, 20);
 
     private void UpdateMenu(Vector2 mouse)
     {
@@ -152,8 +162,16 @@ internal sealed partial class Farm
         }
 
         Box(10, 333, 620, 39, Panel, Edge);
-        for (int i = 0; i < Tools.Length; i++)
-            DrawTool(i);
+        if (Swimming)
+        {
+            Label(swimDepth == SwimDepth.Surface ? "F  Dive underwater" : "F  Swim to surface", 22, 342, Gold);
+            Label("WASD / arrows to swim. Return to the pier to climb out.", 22, 356, Paper);
+        }
+        else
+        {
+            for (int i = 0; i < Tools.Length; i++)
+                DrawTool(i);
+        }
         Label("TAB Satchel", 508, 343, Paper);
         Label("ESC Menu", 508, 356, MutedPaper);
     }
@@ -193,6 +211,8 @@ internal sealed partial class Farm
             Menu.Pause => "Game paused",
             Menu.Help => "Controls",
             Menu.Satchel => "Farm satchel",
+            Menu.Lake => "Zizzle Lake",
+            Menu.Wardrobe => "Customise farmer",
             _ => Buildings.Single(b => b.Place == counter).Name
         };
         Center(title, 320, 80, Paper, 16);
@@ -204,6 +224,8 @@ internal sealed partial class Farm
             DrawSatchel();
         if (menu == Menu.Counter)
             DrawCounter();
+        if (menu == Menu.Wardrobe)
+            DrawWardrobe();
 
         var choices = Choices();
         for (int i = 0; i < choices.Length; i++)
@@ -212,7 +234,7 @@ internal sealed partial class Farm
             bool highlighted = i == selectedMenuItem || CheckCollisionPointRec(mouse, rect);
             Box((int)rect.X, (int)rect.Y, (int)rect.Width, (int)rect.Height,
                 highlighted ? Active : Button, highlighted ? Gold : Edge);
-            Center(choices[i].Label, 320, (int)rect.Y + 5, highlighted ? Gold : Paper);
+            Center(choices[i].Label, (int)(rect.X + rect.Width / 2), (int)rect.Y + 5, highlighted ? Gold : Paper);
         }
 
         if (menu == Menu.Pause)

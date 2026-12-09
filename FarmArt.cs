@@ -6,21 +6,31 @@ namespace Farmland;
 
 internal enum Art
 {
-    Idle, Walk, Corn, Tomato, Sunflower, Peach, Orange, Tree, Houses, Home, Smith,
+    Corn, Tomato, Sunflower, Peach, Orange, Tree, Houses, Home, Smith,
     Stable, Barn, Coop, Lamp, Scarecrow, Horse, HorseRun, Chicken, Cow, Pig, Duck, Kittabug, Shadow
 }
+
+internal enum FarmerLayer { LightSkin, DeepSkin, GreenEyes, DarkEyes, WorkShirt, WhiteShirt, Togs, Hair, Hat }
 
 internal sealed class FarmArt : IDisposable
 {
     private readonly Dictionary<Art, Texture2D> textures = [];
+    private readonly Dictionary<FarmerLayer, (Texture2D Idle, Texture2D Walk)> farmerLayers = [];
     public Font Font { get; }
 
     public FarmArt()
     {
         Font = LoadFontEx(Asset("fonts/PixelOperator8.ttf"), 8, [], 0);
         SetTextureFilter(Font.Texture, TextureFilter.Point);
-        Load(Art.Idle, "Character/NPC'S/Farmer/Premade/Rosie/Idle.png");
-        Load(Art.Walk, "Character/NPC'S/Farmer/Premade/Rosie/Walk.png");
+        LoadFarmerLayer(FarmerLayer.LightSkin, "Skins/Vanilla.png");
+        LoadFarmerLayer(FarmerLayer.DeepSkin, "Skins/Chocolate.png");
+        LoadFarmerLayer(FarmerLayer.GreenEyes, "Eyes/Green.png");
+        LoadFarmerLayer(FarmerLayer.DarkEyes, "Eyes/Black.png");
+        LoadFarmerLayer(FarmerLayer.WorkShirt, "Clothers/Farmer.png");
+        LoadFarmerLayer(FarmerLayer.WhiteShirt, "Clothers/Farmer 2.png");
+        LoadFarmerLayer(FarmerLayer.Togs, "Clothers/Togs.png");
+        LoadFarmerLayer(FarmerLayer.Hair, "Hair's/Gray.png");
+        LoadFarmerLayer(FarmerLayer.Hat, "Acc/Farm.png");
         Load(Art.Corn, "Crops/Fall/Corn.png");
         Load(Art.Tomato, "Crops/Summer/Tomato.png");
         Load(Art.Sunflower, "Crops/Summer/Sunflower.png");
@@ -47,33 +57,55 @@ internal sealed class FarmArt : IDisposable
 
     internal static string Asset(string path) => Path.Combine(AppContext.BaseDirectory, "assets", path);
 
-    private void Load(Art id, string path)
+    private void LoadFarmerLayer(FarmerLayer layer, string path)
+    {
+        const string root = "Character/NPC'S/Farmer/Character - Spritesheet and Aseprite/";
+        farmerLayers.Add(layer, (LoadSprite(root + "Idle/" + path), LoadSprite(root + "Walk/" + path)));
+    }
+
+    private void Load(Art id, string path) => textures.Add(id, LoadSprite(path));
+
+    private static Texture2D LoadSprite(string path)
     {
         var texture = LoadTexture(Asset("sprites/farmassetpack/" + path));
         SetTextureFilter(texture, TextureFilter.Point);
-        textures.Add(id, texture);
+        return texture;
     }
 
     public void Draw(Art id, Rectangle source, float x, float y, float scale = 1,
-        bool flip = false, Color? tint = null)
+        bool flip = false, Color? tint = null) =>
+        DrawSprite(textures[id], source, x, y, scale, flip, tint ?? Color.White);
+
+    public void DrawFarmerLayer(FarmerLayer layer, bool walking, Rectangle source, float x, float y, float scale, Color tint)
+    {
+        var sheets = farmerLayers[layer];
+        DrawSprite(walking ? sheets.Walk : sheets.Idle, source, x, y, scale, false, tint);
+    }
+
+    private static void DrawSprite(Texture2D texture, Rectangle source, float x, float y, float scale, bool flip, Color tint)
     {
         float width = source.Width * scale;
         float height = source.Height * scale;
         if (flip)
             source.Width *= -1;
-        DrawTexturePro(textures[id], source, new Rectangle(MathF.Round(x - width / 2),
-            MathF.Round(y - height), width, height), Vector2.Zero, 0, tint ?? Color.White);
+        DrawTexturePro(texture, source, new Rectangle(MathF.Round(x - width / 2),
+            MathF.Round(y - height), width, height), Vector2.Zero, 0, tint);
     }
 
     public void Dispose()
     {
         foreach (var texture in textures.Values)
             UnloadTexture(texture);
+        foreach (var sheets in farmerLayers.Values)
+        {
+            UnloadTexture(sheets.Idle);
+            UnloadTexture(sheets.Walk);
+        }
         UnloadFont(Font);
     }
 }
 
-internal enum Cue { Menu, Step, Plant, Water, Harvest, Door, Coin, Cast, Bite, Catch, Pet }
+internal enum Cue { Menu, Step, Plant, Water, Harvest, Door, Coin, Cast, Bite, Catch, Pet, Shadow }
 
 internal sealed class FarmAudio : IDisposable
 {
@@ -99,6 +131,7 @@ internal sealed class FarmAudio : IDisposable
         Load(Cue.Bite, "interface/tick_004.ogg", 0.65f);
         Load(Cue.Catch, "interface/confirmation_002.ogg", 0.57f);
         Load(Cue.Pet, "interface/select_005.ogg", 0.44f);
+        Load(Cue.Shadow, "rpg/creak2.ogg", 0.3f);
         music = LoadMusicStream(FarmArt.Asset("music/time_for_adventure.mp3"));
         PlayMusicStream(music);
     }
